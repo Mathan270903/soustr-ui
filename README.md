@@ -11,11 +11,10 @@ A premium, modern, fully-static marketing website for **Soustr Software Solution
 
 - **Premium SaaS design system** — glassmorphism, soft gradients, layered shadows, generous whitespace, rounded corners, Inter typography.
 - **Light + Dark mode** with a persisted toggle (CSS custom properties + `localStorage`).
-- **Full-screen animated hero** — animated gradient blobs, floating shapes, and a pure HTML/CSS/SVG dashboard mockup with a self-drawing chart.
-- **Scroll-reveal animations** and **count-up statistics** via `IntersectionObserver` — no libraries.
-- **Custom testimonial slider** — autoplay, dots, keyboard arrows, touch-swipe, pause-on-hover.
-- **Filterable portfolio** masonry grid.
-- **Accessible contact form** with live, client-side validation.
+- **Animated hero** — soft gradient blobs and a pure HTML/CSS AI booking-engine mockup (search, multi-source results, live fare/PNR cards).
+- **Scroll-reveal animations** via `IntersectionObserver` — no libraries.
+- **AI capabilities panels**, grouped capability cards with check lists, numbered engagement models.
+- **Direct contact cards** (email, phone, location) — no form, so no backend is needed.
 - **Responsive** mobile-first layout (mobile → 4K) with a slide-in mobile menu.
 - **Accessible**: semantic HTML, ARIA, skip link, visible focus rings, `prefers-reduced-motion` support, AA-minded contrast.
 - **Fast** — minimal JS, deferred scripts, font preconnect, inline SVG (near-zero image weight). Built to score **90+** on Lighthouse.
@@ -26,17 +25,20 @@ A premium, modern, fully-static marketing website for **Soustr Software Solution
 
 ```
 Soustr/
-├── index.html              # Single-page site (12 sections)
+├── index.html              # Single-page site (11 sections)
 ├── css/
 │   └── style.css           # Full design system (tokens, components, animations, responsive)
 ├── js/
-│   └── app.js              # Theme, nav, reveal, counters, slider, filter, form, etc.
+│   └── app.js              # Theme, nav, reveal, scroll spy, back-to-top, etc.
 ├── assets/
 │   ├── icons/
-│   │   └── favicon.svg     # Brand mark
+│   │   ├── logo-mark.png   # Brand mark (cropped from the client logo)
+│   │   ├── favicon-64.png
+│   │   └── apple-touch-icon.png
 │   ├── illustrations/
 │   │   └── hero-dashboard.svg
 │   └── images/
+│       ├── soustr-logo-full.png  # Full client logo (from the brief)
 │       └── README.txt      # Where to drop real screenshots / OG image
 └── README.md
 ```
@@ -70,20 +72,20 @@ Then visit `http://localhost:8080`.
 
 ## 🧭 Page sections (information architecture)
 
-A single-page conversion narrative: *hook → proof → who we are → what we do → why us → how we work → what we use → evidence → social proof → convert → contact.*
+Positioning: **AI-first travel technology engineering.** Copy follows the client brief
+`Soustr_Software_Solutions_Travel_Technology-v2.docx` (Dec 2026).
 
-1. **Hero** — headline, sub-headline, CTAs, animated dashboard mockup
-2. **Statistics** — animated counters
-3. **About** — story, mission, vision, timeline, core values
-4. **Services** — 6 premium service cards
-5. **Why Soustr** — 6-point feature grid
-6. **Process** — 7-step delivery lifecycle
-7. **Technologies** — categorized tech badges
-8. **Portfolio** — filterable project grid
-9. **Testimonials** — glassmorphism slider
-10. **Call to action**
-11. **Contact** — validated form + details + socials
-12. **Footer**
+1. **Hero** — "Your AI technology partner for global travel", AI booking-engine mockup, integration-expertise strip
+2. **About** (`#about`) — Who We Are, mission, vision, "Proven global delivery" (live booking engine) card
+3. **AI capabilities** (`#ai`) — AI travel solutions + AI-accelerated engineering
+4. **Travel expertise** (`#expertise`) — airline/NDC, GDS & suppliers, OTA/TMC platforms, payments
+5. **Platforms, SaaS & cloud** (`#platforms`) — web & mobile, SaaS & hosting, security & compliance
+6. **Why Soustr** (`#why`) — 6 reasons
+7. **Engagement models** (`#engagement`) — 5 models + IP ownership (*conditions apply*)
+8. **Process** — 7-step AI-accelerated lifecycle
+9. **Call to action** — "Let's build your next AI-powered travel platform"
+10. **Contact** — email / phone / location cards
+11. **Footer** — with the "Innovate · Build · Transform" tagline
 
 ---
 
@@ -92,7 +94,6 @@ A single-page conversion narrative: *hook → proof → who we are → what we d
 | What | Where |
 |---|---|
 | Brand colors / radius / shadows | CSS variables at the top of `css/style.css` (`:root` and `[data-theme="dark"]`) |
-| Statistics numbers | `data-target` / `data-suffix` on `.counter` in `index.html` (Stats section) |
 | Services / Why / Process copy | Respective sections in `index.html` |
 | Tech badges | `.tech-group` blocks in `index.html` |
 | Default theme | `data-theme` on `<html>` (and the auto-detect logic in `app.js`) |
@@ -100,22 +101,15 @@ A single-page conversion narrative: *hook → proof → who we are → what we d
 ### ⚠️ Replace these placeholders before going live
 The following are realistic **placeholder** content and should be swapped for real data:
 
-- **Statistics** (`150+`, `80+`, `30+`, `10+`) — set to your real figures.
-- **Portfolio projects** (Atlas, Pulse, Wayfare, …) — replace with your real case studies + screenshots (see `assets/images/README.txt`).
-- **Testimonials** — replace names/companies/quotes with real, approved client testimonials.
-- **Phone & address** (`+1 (000) 000-0000`, "Your City, Country") — add your real details.
-- **Social links** (`href="#"`) — point to your real LinkedIn / X / GitHub.
+- **Phone** (`+91 1234567890`) — add the real number.
 
 Content preserved verbatim from the existing soustr.com: the **mission**, **vision**, the **info@soustr.com** email, and the company's positioning.
-
-### Wiring up the contact form
-The form validates client-side and shows a success message, but **does not send** anything (static site). Connect it to a backend by editing the submit handler in `js/app.js` (section *9. FORM VALIDATION*) — e.g. `fetch()` POST to [Formspree](https://formspree.io), an Azure Function, or your own API.
 
 ---
 
 ## ♿ Accessibility & ⚡ performance notes
 
-- Semantic landmarks (`header`, `main`, `nav`, `section`, `footer`), skip link, ARIA labels/roles, `aria-live` form status, keyboard-operable slider & menu.
+- Semantic landmarks (`header`, `main`, `nav`, `section`, `footer`), skip link, ARIA labels/roles, keyboard-operable mobile menu.
 - All motion is gated behind `prefers-reduced-motion: reduce`.
 - Scripts are `defer`red; fonts use `preconnect` + `display=swap`; visuals are inline SVG to keep payload tiny.
 - For best Lighthouse scores in production: serve over HTTPS with compression (gzip/brotli), add long-cache headers for `css/`, `js/`, `assets/`, and consider self-hosting Bootstrap + Inter.
