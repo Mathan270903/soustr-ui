@@ -7,6 +7,7 @@
      3. Mobile slide-in menu
      4. Scroll-reveal (IntersectionObserver)
      6. Active nav link highlighting (scroll spy)
+     7. Copy-email button (clipboard, no mailto)
     10. Back-to-top button
     11. Footer year
 ============================================================================= */
@@ -135,6 +136,64 @@
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+  })();
+
+  /* ------------------------- 7. COPY EMAIL ------------------------- */
+  /* The email is plain text (no mailto link), so this button copies it.
+     Uses the Clipboard API, falls back to execCommand, and as a last resort
+     selects the address so the visitor can copy it manually. */
+  (function copyEmail() {
+    const status = $('#copyStatus');
+    $$('[data-copy]').forEach((btn) => {
+      const label = $('.copy-text', btn);
+      let timer;
+
+      const legacyCopy = (text) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      };
+
+      const selectAddress = () => {
+        const el = $('#contactEmail');
+        if (!el) return;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      };
+
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        let ok = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (e) { ok = false; }
+        if (!ok) ok = legacyCopy(text);
+        if (!ok) selectAddress();
+
+        btn.classList.toggle('copied', ok);
+        label.textContent = ok ? 'Copied' : 'Selected';
+        if (status) status.textContent = ok ? 'Email address copied to clipboard' : 'Email address selected, press Ctrl+C to copy';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.classList.remove('copied');
+          label.textContent = 'Copy';
+          if (status) status.textContent = '';
+        }, 2200);
+      });
+    });
   })();
 
   /* ------------------------- 10. BACK TO TOP ------------------------- */

@@ -13,8 +13,8 @@ A premium, modern, fully-static marketing website for **Soustr Software Solution
 - **Light + Dark mode** with a persisted toggle (CSS custom properties + `localStorage`).
 - **Animated hero** — soft gradient blobs and a pure HTML/CSS AI booking-engine mockup (search, multi-source results, live fare/PNR cards).
 - **Scroll-reveal animations** via `IntersectionObserver` — no libraries.
-- **AI capabilities panels**, grouped capability cards with check lists, numbered engagement models.
-- **Direct contact cards** (email, phone, location) — no form, so no backend is needed.
+- **AI capabilities panels**, grouped capability cards with check lists, engagement models with icons.
+- **Closing "Let's connect" panel** — brief's CTA, three next steps and a frosted contact card (plain-text email with a copy button, Chennai location). No form, so no backend is needed.
 - **Responsive** mobile-first layout (mobile → 4K) with a slide-in mobile menu.
 - **Accessible**: semantic HTML, ARIA, skip link, visible focus rings, `prefers-reduced-motion` support, AA-minded contrast.
 - **Fast** — minimal JS, deferred scripts, font preconnect, inline SVG (near-zero image weight). Built to score **90+** on Lighthouse.
@@ -25,7 +25,7 @@ A premium, modern, fully-static marketing website for **Soustr Software Solution
 
 ```
 Soustr/
-├── index.html              # Single-page site (11 sections)
+├── index.html              # Single-page site (10 sections)
 ├── css/
 │   └── style.css           # Full design system (tokens, components, animations, responsive)
 ├── js/
@@ -75,7 +75,7 @@ Then visit `http://localhost:8080`.
 Positioning: **AI-first travel technology engineering.** Copy follows the client brief
 `Soustr_Software_Solutions_Travel_Technology-v2.docx` (Dec 2026).
 
-1. **Hero** — "Your AI technology partner for global travel", AI booking-engine mockup, integration-expertise strip
+1. **Hero** — "Your AI technology partner for global travel", integration-expertise chips, AI booking-engine mockup
 2. **About** (`#about`) — Who We Are, mission, vision, "Proven global delivery" (live booking engine) card
 3. **AI capabilities** (`#ai`) — AI travel solutions + AI-accelerated engineering
 4. **Travel expertise** (`#expertise`) — airline/NDC, GDS & suppliers, OTA/TMC platforms, payments
@@ -83,9 +83,8 @@ Positioning: **AI-first travel technology engineering.** Copy follows the client
 6. **Why Soustr** (`#why`) — 6 reasons
 7. **Engagement models** (`#engagement`) — 5 models + IP ownership (*conditions apply*)
 8. **Process** — 7-step AI-accelerated lifecycle
-9. **Call to action** — "Let's build your next AI-powered travel platform"
-10. **Contact** — email / phone / location cards
-11. **Footer** — with the "Innovate · Build · Transform" tagline
+9. **Let's connect** (`#contact`) — "Let's build your next AI-powered travel platform" CTA, next steps, email (copy button) and location
+10. **Footer** — with the "Innovate · Build · Transform" tagline
 
 ---
 
@@ -95,13 +94,7 @@ Positioning: **AI-first travel technology engineering.** Copy follows the client
 |---|---|
 | Brand colors / radius / shadows | CSS variables at the top of `css/style.css` (`:root` and `[data-theme="dark"]`) |
 | Services / Why / Process copy | Respective sections in `index.html` |
-| Tech badges | `.tech-group` blocks in `index.html` |
 | Default theme | `data-theme` on `<html>` (and the auto-detect logic in `app.js`) |
-
-### ⚠️ Replace these placeholders before going live
-The following are realistic **placeholder** content and should be swapped for real data:
-
-- **Phone** (`+91 1234567890`) — add the real number.
 
 Content preserved verbatim from the existing soustr.com: the **mission**, **vision**, the **info@soustr.com** email, and the company's positioning.
 
