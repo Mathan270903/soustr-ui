@@ -8,6 +8,7 @@
      4. Scroll-reveal (IntersectionObserver)
      6. Active nav link highlighting (scroll spy)
      7. Copy-email button (clipboard, no mailto)
+     8. Logo home link (top of page, clean URL)
     10. Back-to-top button
     11. Footer year
 ============================================================================= */
@@ -195,6 +196,18 @@
       });
     });
   })();
+
+  /* ------------------------- 8. LOGO HOME LINK ------------------------- */
+  // The logo links to "./" (the site root). On this one-page site, scroll to
+  // the top instead of reloading, and drop any #section from the address bar.
+  $$('a.brand').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
 
   /* ------------------------- 10. BACK TO TOP ------------------------- */
   (function toTop() {
